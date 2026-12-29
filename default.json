@@ -1,7 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate rules: low-risk updates merge themselves once CI is green, everything else waits for a person.",
-  "mode": "full",
+  "description": [
+    "Shared Renovate rules: low-risk updates merge themselves once CI is green, everything else waits for a person.",
+    "Never put mode: full in this file. Renovate also applies it to every repo of this account that has no config, because of this repo's name"
+  ],
   "extends": [
     "config:recommended",
     ":semanticCommits",
