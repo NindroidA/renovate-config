@@ -49,8 +49,9 @@
       "addLabels": ["deps:auto"]
     },
     {
-      "description": "GitHub Actions minor/patch/digest: one grouped PR, automerge",
+      "description": "GitHub Actions minor/patch/digest: one grouped PR, automerge. Bun has its own rules below",
       "matchManagers": ["github-actions"],
+      "matchDepNames": ["!bun"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "GitHub Actions",
       "automerge": true,
@@ -62,6 +63,11 @@
       "matchUpdateTypes": ["minor"],
       "groupName": "runtime minor updates",
       "addLabels": ["deps:review"]
+    },
+    {
+      "description": "Bun moves everywhere in one PR (packageManager, CI, Docker image, Renovate's own constraint): a newer Bun writes lock files that an older one can't read. A minor waits for a person",
+      "matchDepNames": ["bun", "oven/bun"],
+      "groupName": "bun"
     },
     {
       "description": "Pre-1.0 packages: treat minor bumps as breaking; never automerge",
