@@ -1,3 +1,50 @@
 # renovate-config
 
-Shared [Renovate](https://docs.renovatebot.com/) settings for my repos.
+Shared [Renovate](https://docs.renovatebot.com/) settings for my repos. It's public because Renovate can't read a
+private preset from a public repo.
+
+## Use it
+
+In the repo's `renovate.json`:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>NindroidA/renovate-config"]
+}
+```
+
+A change to `default.json` on `main` applies to every repo that extends it, from Renovate's next run.
+
+## What it does
+
+| Update | What happens |
+| --- | --- |
+| Patch, pin, digest | Merges itself once CI is green |
+| Dev-only minor, and GitHub Actions minor, patch or digest | Merges itself once CI is green |
+| Runtime minor | One grouped PR that waits for a person |
+| Major, and minor updates of packages before 1.0 | Waits for a person |
+| Lock file refresh, on the first day of each month | Waits for a person |
+| Security fix | Opens any day and follows the same merge rules |
+
+Updates open on Monday and Thursday before 5 AM Central, for releases that are at least 3 days old.
+
+## Before you add a repo
+
+- **Set up CI first.** Renovate counts a skipped check as a passing one, so a repo without real checks can get untested
+  updates merged.
+- **Bun repos also need a `bunfig.toml` beside every `bun.lock`.** Renovate can't apply the 3-day rule when Bun rebuilds
+  the lock file. It needs Bun 1.3 or newer:
+
+  ```toml
+  [install]
+  minimumReleaseAge = 259200
+  ```
+
+- **If a merge deploys something a person should watch,** turn self-merging off in that repo. A package rule doesn't
+  cover lock file refreshes, so keep both parts:
+
+  ```json
+  "lockFileMaintenance": { "automerge": false },
+  "packageRules": [{ "matchPackageNames": ["*"], "automerge": false }]
+  ```
