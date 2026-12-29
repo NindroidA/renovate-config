@@ -1,0 +1,83 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate rules: low-risk updates merge themselves once CI is green, everything else waits for a person.",
+  "mode": "full",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":timezone(America/Chicago)",
+    "group:monorepos",
+    "group:recommended"
+  ],
+  "labels": ["type:deps"],
+  "schedule": ["before 5am on monday", "before 5am on thursday"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 3,
+  "platformAutomerge": true,
+  "lockFileMaintenance": {
+    "description": [
+      "Refresh the lock file once a month. A person merges it, because a refresh moves many indirect packages at once"
+    ],
+    "enabled": true,
+    "schedule": ["on the first day of the month"],
+    "minimumReleaseAgeBehaviour": "timestamp-optional",
+    "automerge": false,
+    "prConcurrentLimit": 0,
+    "prHourlyLimit": 0,
+    "addLabels": ["deps:review"]
+  },
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "addLabels": ["type:security", "priority:p0"]
+  },
+  "packageRules": [
+    {
+      "description": "Patch, pin and digest updates: automerge when CI is green",
+      "matchUpdateTypes": ["patch", "pin", "digest"],
+      "automerge": true,
+      "addLabels": ["deps:auto"]
+    },
+    {
+      "description": "Dev-only minor updates: automerge when CI is green",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": true,
+      "addLabels": ["deps:auto"]
+    },
+    {
+      "description": "GitHub Actions minor/patch/digest: one grouped PR, automerge",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "GitHub Actions",
+      "automerge": true,
+      "addLabels": ["deps:auto"]
+    },
+    {
+      "description": "Runtime minor updates: one grouped PR that waits for review",
+      "matchDepTypes": ["dependencies", "peerDependencies", "optionalDependencies"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "runtime minor updates",
+      "addLabels": ["deps:review"]
+    },
+    {
+      "description": "Pre-1.0 packages: treat minor bumps as breaking; never automerge",
+      "matchCurrentVersion": "/^v?0\\./",
+      "matchUpdateTypes": ["minor"],
+      "automerge": false,
+      "addLabels": ["deps:review"]
+    },
+    {
+      "description": "Majors: one PR each, never automerged",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["deps:major"]
+    },
+    {
+      "description": "Replacements carry no release timestamp, so minimumReleaseAge's default timestamp-required leaves them pending forever; skip it for them, as Renovate's security:minimumReleaseAge* presets do. Never automerged (they need code changes)",
+      "matchUpdateTypes": ["replacement"],
+      "minimumReleaseAge": null
+    }
+  ]
+}
