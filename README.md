@@ -10,9 +10,14 @@ In the repo's `renovate.json`:
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "mode": "full",
   "extends": ["github>NindroidA/renovate-config"]
 }
 ```
+
+`"mode": "full"` is what switches Renovate on, so a repo without it gets no PRs. It must stay out of `default.json`:
+Renovate looks for a repo named `renovate-config` and applies its `default.json` to every repo in the account that has no
+config of its own.
 
 A change to `default.json` on `main` applies to every repo that extends it, from Renovate's next run.
 
