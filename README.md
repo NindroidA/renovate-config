@@ -25,9 +25,19 @@ A change to `default.json` on `main` applies to every repo that extends it, from
 | Runtime minor | One grouped PR that waits for a person |
 | Major, and minor updates of packages before 1.0 | Waits for a person |
 | Lock file refresh, on the first day of each month | Waits for a person |
-| Security fix | Opens any day and follows the same merge rules |
+| Security fix | Opens any day and follows the same merge rules. On Bun repos, only for packages with an exact version |
 
 Updates open on Monday and Thursday before 5 AM Central, for releases that are at least 3 days old.
+
+## What it misses on Bun repos
+
+Renovate doesn't know which version `bun.lock` holds. So when `package.json` has a range such as `^8.0.0`:
+
+- it opens no PR for an update inside that range, a security fix included;
+- those updates arrive only with the lock file refresh.
+
+A repo that can't wait up to a month needs exact versions in `package.json` or a more frequent refresh. `bun audit` shows
+what's open in the meantime.
 
 ## Before you add a repo
 
