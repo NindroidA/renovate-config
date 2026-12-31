@@ -12,7 +12,7 @@
     "group:recommended"
   ],
   "labels": ["type:deps"],
-  "schedule": ["before 5am on monday", "before 5am on thursday"],
+  "schedule": ["* * * * 1,4"],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 10,
@@ -68,6 +68,13 @@
       "description": "Bun moves everywhere in one PR (packageManager, CI, Docker image, Renovate's own constraint): a newer Bun writes lock files that an older one can't read. A minor waits for a person",
       "matchDepNames": ["bun", "oven/bun"],
       "groupName": "bun"
+    },
+    {
+      "description": "A version limit in a repo's own renovate.json is there on purpose, so Renovate never raises it. Bun's limit moves with Bun, by the rule above",
+      "matchManagers": ["renovate-config"],
+      "matchDepTypes": ["tool-constraint"],
+      "matchDepNames": ["!bun"],
+      "enabled": false
     },
     {
       "description": "Pre-1.0 packages: treat minor bumps as breaking; never automerge",
