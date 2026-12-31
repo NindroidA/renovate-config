@@ -84,8 +84,9 @@
       "addLabels": ["deps:review"]
     },
     {
-      "description": "Majors: one PR each, never automerged",
+      "description": "Majors: listed on the repo's Dependency Dashboard. Ticking one there opens its PR, which is never automerged. A security fix that needs a major opens by itself",
       "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
       "automerge": false,
       "addLabels": ["deps:major"]
     },

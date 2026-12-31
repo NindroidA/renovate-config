@@ -29,7 +29,8 @@ A change to `default.json` on `main` applies to every repo that extends it, from
 | Dev-only minor, and GitHub Actions minor, patch or digest | Merges itself once CI is green |
 | Runtime minor | One grouped PR that waits for a person |
 | Bun itself | One PR for every place that names its version. A patch merges itself, a minor waits for a person |
-| Major, and minor updates of packages before 1.0 | Waits for a person |
+| Minor updates of packages before 1.0 | Waits for a person |
+| Major | Listed on the repo's Dependency Dashboard issue. Ticking its box opens the PR, which waits for a person |
 | A version limit (`constraints`) in a repo's own `renovate.json` | Never raised, except Bun's, which moves with Bun |
 | Lock file refresh, on the first day of each month | Waits for a person |
 | Security fix | Opens any day and follows the same merge rules. On Bun repos, only for packages with an exact version |
