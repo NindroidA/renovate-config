@@ -30,10 +30,13 @@ A change to `default.json` on `main` applies to every repo that extends it, from
 | Runtime minor | One grouped PR that waits for a person |
 | Bun itself | One PR for every place that names its version. A patch merges itself, a minor waits for a person |
 | Major, and minor updates of packages before 1.0 | Waits for a person |
+| A version limit (`constraints`) in a repo's own `renovate.json` | Never raised, except Bun's, which moves with Bun |
 | Lock file refresh, on the first day of each month | Waits for a person |
 | Security fix | Opens any day and follows the same merge rules. On Bun repos, only for packages with an exact version |
 
-Updates open on Monday and Thursday before 5 AM Central, for releases that are at least 3 days old.
+Updates open on Mondays and Thursdays, for releases that are at least 3 days old. The schedule covers the whole day on
+purpose: Mend starts Renovate only once a day on a repo where none of its PRs has been merged yet, and that run can miss a
+window of a few hours every time.
 
 ## What it misses on Bun repos
 
