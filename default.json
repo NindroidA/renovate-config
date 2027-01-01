@@ -77,6 +77,12 @@
       "enabled": false
     },
     {
+      "description": "React stays below 19.3 where it isn't on it yet: 19.3.1 can keep showing an old context value after a Suspense boundary comes back (react/react#38474). Lift this once a release fixes it",
+      "matchPackageNames": ["react", "react-dom"],
+      "matchCurrentVersion": "<19.3.0",
+      "allowedVersions": "<19.3.0"
+    },
+    {
       "description": "Pre-1.0 packages: treat minor bumps as breaking; never automerge",
       "matchCurrentVersion": "/^v?0\\./",
       "matchUpdateTypes": ["minor"],
